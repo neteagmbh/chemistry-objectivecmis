@@ -92,6 +92,13 @@ NSString * const kCMISSessionParameterOAuthDefaultTokenLifetime = @"session_para
 
 - (void)setObject:(id)object forKey:(id)key
 {
+    if (key == nil) {
+        return;
+    }
+    if (object == nil) {
+        [self.sessionData removeObjectForKey:key];
+        return;
+    }
     [self.sessionData setObject:object forKey:key];
 }
 

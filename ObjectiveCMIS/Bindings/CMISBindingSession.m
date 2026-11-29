@@ -54,7 +54,12 @@ NSString * const kCMISBindingSessionKeyUrl = @"cmis_session_key_url";
         
         // store all other data in the dictionary
         for (id key in sessionParameters.allKeys) {
-            [self.sessionData setObject:[sessionParameters objectForKey:key] forKey:key];
+            id value = [sessionParameters objectForKey:key];
+            if (value != nil) {
+                [self.sessionData setObject:value forKey:key];
+            } else {
+                [self.sessionData removeObjectForKey:key];
+            }
         }
         
         // set session to authentication provider after other data stored in the dictionary as the authentication provider might access the sessionData within the setSession method
@@ -91,6 +96,13 @@ NSString * const kCMISBindingSessionKeyUrl = @"cmis_session_key_url";
 
 - (void)setObject:(id)object forKey:(id)key
 {
+    if (key == nil) {
+        return;
+    }
+    if (object == nil) {
+        [self.sessionData removeObjectForKey:key];
+        return;
+    }
     [self.sessionData setObject:object forKey:key];
 }
 
